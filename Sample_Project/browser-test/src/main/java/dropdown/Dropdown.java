@@ -4,6 +4,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -11,7 +12,8 @@ import org.openqa.selenium.WebElement;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
-public class Dropdown {
+public class Dropdown{
+	@SuppressWarnings("deprecation")
 	public static void main(String[] args) throws InterruptedException {
 		WebDriverManager.chromedriver().setup();
 		WebDriver driver= new ChromeDriver();
@@ -33,7 +35,12 @@ public class Dropdown {
 //		
 //		WebElement x=CourseDropdown.getFirstSelectedOption();// to print single selected checkbox in console
 //		System.out.println("selected text:"+x.getText());
-//		
+//		Waits
+		
+		driver.manage().timeouts().implicitlyWait(10,TimeUnit.SECONDS);
+	
+		
+		
 		WebElement idedropdown =driver.findElement(By.id("ide"));
 		Select idedropdownvar = new Select(idedropdown);
 		List<WebElement> option=idedropdownvar.getOptions();

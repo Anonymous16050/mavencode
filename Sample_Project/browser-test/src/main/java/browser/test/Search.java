@@ -6,7 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
-public class Search {
+public class Search{
     public static void main(String[] args) {
         // Automatically download & set up ChromeDriver
         WebDriverManager.chromedriver().setup();
